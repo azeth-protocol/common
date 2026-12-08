@@ -1,6 +1,6 @@
 {
   "name": "@azeth/common",
-  "version": "0.2.24",
+  "version": "0.3.0",
   "type": "module",
   "description": "Shared types, constants, ABIs, and errors for the Azeth trust infrastructure",
   "license": "MIT",
@@ -38,6 +38,7 @@
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "clean": "rm -rf dist"
   },
   "dependencies": {

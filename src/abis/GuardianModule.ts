@@ -17,6 +17,19 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "COSIGNED_USER_OP_TAG",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "EMERGENCY_EXPIRY",
     "inputs": [],
     "outputs": [
@@ -43,6 +56,19 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "FEE_BUDGET_DIVISOR",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "GUARDRAIL_CHANGE_EXPIRY",
     "inputs": [],
     "outputs": [
@@ -57,6 +83,71 @@ export const GuardianModuleAbi = [
   {
     "type": "function",
     "name": "GUARDRAIL_TIMELOCK",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_PAYMENT_SLOTS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_PAYMENT_SLOT_LIFETIME",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_PAYMENT_SLOT_RELEASE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_USER_OP_VALIDITY",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "SPEND_BUCKET",
     "inputs": [],
     "outputs": [
       {
@@ -173,12 +264,64 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
-    "name": "executeEmergencyWithdraw",
+    "name": "enforceUserOp",
     "inputs": [
       {
-        "name": "account",
-        "type": "address",
-        "internalType": "address"
+        "name": "userOp",
+        "type": "tuple",
+        "internalType": "struct PackedUserOperation",
+        "components": [
+          {
+            "name": "sender",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "nonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "initCode",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "accountGasLimits",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "preVerificationGas",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "gasFees",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "paymasterAndData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "signature",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
+        "name": "userOpHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
     "outputs": [],
@@ -243,6 +386,30 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "getFeeBudget",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "budgetWei",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "usedWei",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getGuardrails",
     "inputs": [
       {
@@ -294,6 +461,25 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "getLastPaymentBatchId",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getOwner",
     "inputs": [
       {
@@ -307,6 +493,101 @@ export const GuardianModuleAbi = [
         "name": "",
         "type": "address",
         "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getPaymentBatch",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct IGuardianModule.PaymentBatch",
+        "components": [
+          {
+            "name": "domainSeparator",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "token",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "expiry",
+            "type": "uint40",
+            "internalType": "uint40"
+          },
+          {
+            "name": "count",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "revoked",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "released",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "signer",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "maxValue",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "payee",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "slotUSD",
+            "type": "uint96",
+            "internalType": "uint96"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getPaymentSlotsVoidedThrough",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -494,6 +775,30 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "isTokenAllowed",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "isTokenWhitelisted",
     "inputs": [
       {
@@ -573,6 +878,30 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "function",
+    "name": "paymentSlotNonce",
+    "inputs": [
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "index",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
     "name": "priceOracle",
     "inputs": [],
     "outputs": [
@@ -640,6 +969,115 @@ export const GuardianModuleAbi = [
       },
       {
         "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "refreshFeeBudget",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "releasePaymentSlots",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxSlots",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "freedUSD",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "reservePaymentSlots",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "maxValue",
+        "type": "uint96",
+        "internalType": "uint96"
+      },
+      {
+        "name": "count",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "lifetime",
+        "type": "uint40",
+        "internalType": "uint40"
+      },
+      {
+        "name": "payee",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "signer",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "revokePaymentSlots",
+    "inputs": [
+      {
+        "name": "batchId",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -755,17 +1193,30 @@ export const GuardianModuleAbi = [
     "stateMutability": "nonpayable"
   },
   {
-    "type": "event",
-    "name": "DailySpendReset",
+    "type": "function",
+    "name": "vetoGuardrailChange",
     "inputs": [
       {
         "name": "account",
         "type": "address",
-        "indexed": true,
         "internalType": "address"
       }
     ],
-    "anonymous": false
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "voidPaymentSlots",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
     "type": "event",
@@ -857,6 +1308,25 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "event",
+    "name": "FeeBudgetSet",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "budgetWei",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "GuardrailChangeCancelled",
     "inputs": [
       {
@@ -908,6 +1378,25 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "event",
+    "name": "GuardrailChangeVetoed",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "guardian",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "GuardrailsInitialized",
     "inputs": [
       {
@@ -934,6 +1423,148 @@ export const GuardianModuleAbi = [
         "type": "address",
         "indexed": true,
         "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentSlotsReleased",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "fromIndex",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "toIndex",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "unusedSlots",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "freedUSD",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentSlotsReserved",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "count",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxValue",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "expiry",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "payee",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "signer",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "countedUSD",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentSlotsRevoked",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "batchId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentSlotsVoided",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "voidedThrough",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       }
     ],
     "anonymous": false
@@ -1010,6 +1641,26 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "error",
+    "name": "ExecutorSpendExceedsMaxTx",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ExecutorSpendPriceStale",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ExecutorSpendTokenNotAllowed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "FeeBudgetNotRefreshable",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "GuardrailChangeExpired",
     "inputs": []
   },
@@ -1021,6 +1672,16 @@ export const GuardianModuleAbi = [
   {
     "type": "error",
     "name": "InvalidGuardrails",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidPaymentSlots",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MulDivOverflow",
     "inputs": []
   },
   {
@@ -1045,22 +1706,77 @@ export const GuardianModuleAbi = [
   },
   {
     "type": "error",
-    "name": "NotSmartAccount",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "NotTightening",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "OnlyFactory",
     "inputs": []
   },
   {
     "type": "error",
+    "name": "PaymentBatchFromEarlierInstall",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotDomainMismatch",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotPriceStale",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotStateUnavailable",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotTokenNotAllowed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotsAlreadyReleased",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotsExceedLimits",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentSlotsNotExpired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SpendBucketOverflow",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "TimelockNotExpired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UnknownPaymentBatch",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UserOpExceedsLimits",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UserOpNeedsGuardian",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UserOpRefused",
     "inputs": []
   }
 ] as const;

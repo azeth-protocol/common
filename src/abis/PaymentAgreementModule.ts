@@ -426,20 +426,7 @@ export const PaymentAgreementModuleAbi = [
   },
   {
     "type": "function",
-    "name": "guardianModule",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "address",
-        "internalType": "contract IGuardianModule"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "isAgreementDue",
+    "name": "guardianEvacuate",
     "inputs": [
       {
         "name": "account",
@@ -447,16 +434,29 @@ export const PaymentAgreementModuleAbi = [
         "internalType": "address"
       },
       {
-        "name": "agreementId",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "outputs": [
       {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "guardianModule",
+    "inputs": [],
+    "outputs": [
+      {
         "name": "",
-        "type": "bool",
-        "internalType": "bool"
+        "type": "address",
+        "internalType": "contract IGuardianModule"
       }
     ],
     "stateMutability": "view"
@@ -567,11 +567,6 @@ export const PaymentAgreementModuleAbi = [
         "name": "amount",
         "type": "uint256",
         "internalType": "uint256"
-      },
-      {
-        "name": "transferWithAuthCalldata",
-        "type": "bytes",
-        "internalType": "bytes"
       }
     ],
     "outputs": [],
@@ -675,6 +670,37 @@ export const PaymentAgreementModuleAbi = [
       },
       {
         "name": "endTime",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "GuardianEvacuation",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"
@@ -848,11 +874,6 @@ export const PaymentAgreementModuleAbi = [
   },
   {
     "type": "error",
-    "name": "GuardianLimitExceeded",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InsufficientBalance",
     "inputs": []
   },
@@ -864,11 +885,6 @@ export const PaymentAgreementModuleAbi = [
   {
     "type": "error",
     "name": "InvalidAgreement",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidCalldata",
     "inputs": []
   },
   {
@@ -888,22 +904,12 @@ export const PaymentAgreementModuleAbi = [
   },
   {
     "type": "error",
-    "name": "NotSmartAccount",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "OnlyFactory",
     "inputs": []
   },
   {
     "type": "error",
     "name": "SelfAgreement",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "TokenNotWhitelisted",
     "inputs": []
   },
   {

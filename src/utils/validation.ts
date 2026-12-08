@@ -15,6 +15,9 @@ const CHAIN_ALIASES: Record<string, SupportedChainName> = {
   'ethereum': 'ethereum',
   'eth': 'ethereum',
   'mainnet': 'ethereum',
+  'arctestnet': 'arcTestnet',
+  'arc-testnet': 'arcTestnet',
+  'arc': 'arcTestnet',
 };
 
 /** Map of chain IDs to canonical chain names */

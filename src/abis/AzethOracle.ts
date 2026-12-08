@@ -42,19 +42,6 @@ export const AzethOracleAbi = [
   },
   {
     "type": "function",
-    "name": "checkAndEmitStaleness",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "discoverRegistry",
     "inputs": [
       {
@@ -355,6 +342,35 @@ export const AzethOracleAbi = [
   },
   {
     "type": "function",
+    "name": "quoteUSD",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "usdValue",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "stale",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "removeToken",
     "inputs": [
       {
@@ -470,31 +486,6 @@ export const AzethOracleAbi = [
       },
       {
         "name": "newStaleness",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "OracleStale",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "updatedAt",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "staleDuration",
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"

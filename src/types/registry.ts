@@ -1,5 +1,4 @@
 import type { EntityType } from './participant.js';
-import type { WeightedReputation } from './reputation.js';
 
 /** Accepted payment method for a catalog entry.
  *  Providers can accept payments on multiple chains and tokens. */
@@ -92,8 +91,8 @@ export interface RegistryEntry {
    *  providers use the top-level endpoint and pricing instead. */
   catalog?: CatalogEntry[];
   active: boolean;
-  /** Payment-weighted reputation score (0-100). Populated when discovery
-   *  is called with sortByReputation or minReputation. */
+  /** The reader's OWN-view score of this seller (rule rep-v2.1, [−100, 100]). Present only when
+   *  discovery is called with a `buyer` that has payment history; there is no global score. */
   reputation?: number;
 }
 
@@ -104,10 +103,12 @@ export interface DiscoveryParams {
   name?: string;
   /** Filter by owner address (case-insensitive). Returns all entries for this owner. */
   owner?: `0x${string}`;
+  /** Floor on the reader's OWN-view score (rule rep-v2.1, [−100, 100]); needs `buyer` with payment history. */
   minReputation?: number;
-  /** When true, results are sorted by reputation score (highest first).
-   *  Triggers reputation lookup even when minReputation is not set. */
+  /** When true, results are ranked by the reader's own view (or, without one, complaints-only order). */
   sortByReputation?: boolean;
+  /** The reader (an Azeth account) whose payment history ranks the sellers; without it there is no score. */
+  buyer?: `0x${string}`;
   limit?: number;
   offset?: number;
 }
@@ -116,8 +117,6 @@ export interface DiscoveryParams {
 export interface CachedRegistryEntry extends RegistryEntry {
   /** When this entry was cached (unix ms) */
   cachedAt: number;
-  /** Cached weighted reputation (may be stale within TTL) */
-  reputationScore?: WeightedReputation;
   /** How this entry entered the cache.
    *  Note: distinct from DiscoveryWithFallbackResult.source ('server'|'on-chain')
    *  and SyncStats.source ('full'|'incremental') — this describes the cache ingestion path. */

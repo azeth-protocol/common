@@ -23,7 +23,7 @@ export const AzethAccountAbi = [
   },
   {
     "type": "function",
-    "name": "MAX_HOOKS",
+    "name": "USER_OP_PREFIX_LENGTH",
     "inputs": [],
     "outputs": [
       {
@@ -146,7 +146,7 @@ export const AzethAccountAbi = [
         ]
       },
       {
-        "name": "",
+        "name": "userOpHash",
         "type": "bytes32",
         "internalType": "bytes32"
       }
@@ -652,11 +652,6 @@ export const AzethAccountAbi = [
   },
   {
     "type": "error",
-    "name": "MaxHooksReached",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "MismatchModuleTypeId",
     "inputs": [
       {
@@ -716,11 +711,6 @@ export const AzethAccountAbi = [
   {
     "type": "error",
     "name": "OnlyFactory",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "OnlyOwner",
     "inputs": []
   },
   {

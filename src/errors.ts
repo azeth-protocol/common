@@ -28,4 +28,7 @@ export type AzethErrorCode =
   | 'INSUFFICIENT_PAYMENT'
   | 'RECIPIENT_UNREACHABLE'
   | 'SERVER_UNAVAILABLE'
-  | 'PROOF_INVALID';
+  | 'PROOF_INVALID'
+  /** The UserOperation was INCLUDED on-chain but its execution reverted: the gas fee was paid
+   *  and nothing else happened. Distinct from a refusal before sending (no fee). */
+  | 'OPERATION_REVERTED';

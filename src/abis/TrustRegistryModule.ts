@@ -299,11 +299,6 @@ export const TrustRegistryModuleAbi = [
   },
   {
     "type": "error",
-    "name": "NotSmartAccount",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "OnlyFactory",
     "inputs": []
   }

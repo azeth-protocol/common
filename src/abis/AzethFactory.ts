@@ -12,19 +12,6 @@ export const AzethFactoryAbi = [
   },
   {
     "type": "function",
-    "name": "DOMAIN_SEPARATOR",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "MAX_ACCOUNTS_PER_OWNER",
     "inputs": [],
     "outputs": [
@@ -55,19 +42,6 @@ export const AzethFactoryAbi = [
     "inputs": [],
     "outputs": [],
     "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "accountCount",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
   },
   {
     "type": "function",
@@ -382,6 +356,53 @@ export const AzethFactoryAbi = [
         "name": "salt",
         "type": "bytes32",
         "internalType": "bytes32"
+      },
+      {
+        "name": "guardrails",
+        "type": "tuple",
+        "internalType": "struct IGuardianModule.Guardrails",
+        "components": [
+          {
+            "name": "maxTxAmountUSD",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "dailySpendLimitUSD",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "guardianMaxTxAmountUSD",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "guardianDailySpendLimitUSD",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "guardian",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "emergencyWithdrawTo",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      },
+      {
+        "name": "protocols",
+        "type": "address[]",
+        "internalType": "address[]"
+      },
+      {
+        "name": "tokens",
+        "type": "address[]",
+        "internalType": "address[]"
       }
     ],
     "outputs": [
@@ -823,11 +844,6 @@ export const AzethFactoryAbi = [
   },
   {
     "type": "error",
-    "name": "DeploymentFailed",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "ECDSAInvalidSignature",
     "inputs": []
   },
@@ -908,11 +924,6 @@ export const AzethFactoryAbi = [
   {
     "type": "error",
     "name": "InvalidSignature",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidURI",
     "inputs": []
   },
   {
