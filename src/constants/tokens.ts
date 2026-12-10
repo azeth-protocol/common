@@ -23,6 +23,20 @@ export const TOKENS = {
   },
 } as const;
 
+/** EURC (Circle's euro stablecoin; 6 decimals, EIP-712 domain "EURC" / "2") on the chains where the tools
+ *  know it. It is not in an account's default token list: allowing it needs the guardian, and the limits
+ *  need a EUR/USD price in the oracle on that chain. */
+export const EURC: Partial<Record<keyof typeof TOKENS, `0x${string}`>> = {
+  arcTestnet: '0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a',
+};
+
+/** Circle Paymaster for EntryPoint v0.7: an on-chain paymaster that takes the gas fee in USDC from the
+ *  account (no API key). It exists for this EntryPoint version on Base and Arbitrum only. */
+export const CIRCLE_PAYMASTER_V07: Partial<Record<keyof typeof TOKENS, `0x${string}`>> = {
+  base: '0x6C973eBe80dCD8660841D4356bf15c32460271C9',
+  baseSepolia: '0x31BE08D380A21fc740883c0BC434FcFc88740b58',
+};
+
 const NATIVE_TOKEN = '0x0000000000000000000000000000000000000000' as `0x${string}`;
 
 /** Default token whitelist for a new Azeth account on a chain: native token (address(0)),
